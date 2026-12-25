@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">MTV</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking for an update...</string>
+    <string name="update_current">No newer MTV release found.</string>
+    <string name="update_failed">Could not retrieve the update. Try again in Settings.</string>
+    <string name="update_ready">MTV update ready</string>
+    <string name="update_ready_message">MTV %1$s was downloaded. Android will ask you to confirm installation. You may need to allow MTV to install updates first.</string>
+    <string name="update_later">Later</string>
+    <string name="update_install">Install</string>
+    <string name="update_install_unavailable">Android could not open the installer or its permission settings on this device.</string>
+</resources>
