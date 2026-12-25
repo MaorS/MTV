@@ -19,6 +19,11 @@ public final class Ui {
         return (int) (value * context.getResources().getDisplayMetrics().density + .5f);
     }
 
+    /** Density pixels kept fractional, for code that draws rather than lays out. */
+    public static float dpf(Context context, float value) {
+        return value * context.getResources().getDisplayMetrics().density;
+    }
+
     public static GradientDrawable background(int color, int radius) {
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(color);
