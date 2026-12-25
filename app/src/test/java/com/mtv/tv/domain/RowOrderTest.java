@@ -35,4 +35,18 @@ public class RowOrderTest {
                         key -> key.equals(RowOrder.PREFERENCE) ? Arrays.asList("movies", "news")
                                 : Collections.emptyList()).keySet()));
     }
+
+    @Test public void seriesFollowsMoviesAndReligiousSinksToTheBottom() {
+        List<String> available = Arrays.asList("religious", "general", "kids", "series",
+                "news", "movies", "entertainment", "music", "documentary");
+        assertEquals(Arrays.asList("news", "movies", "series", "entertainment", "general",
+                        "music", "documentary", "kids", "religious"),
+                RowOrder.arrange(available, Collections.emptyList()));
+    }
+
+    @Test public void religiousStaysLastEvenWithOtherUnrankedRows() {
+        List<String> available = Arrays.asList("religious", "zulu", "alpha", "news");
+        assertEquals(Arrays.asList("news", "alpha", "zulu", "religious"),
+                RowOrder.arrange(available, Collections.emptyList()));
+    }
 }

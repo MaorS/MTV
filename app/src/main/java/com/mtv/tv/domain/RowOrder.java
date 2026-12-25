@@ -10,17 +10,22 @@ import java.util.Set;
 public final class RowOrder {
     public static final String PREFERENCE = "@rows";
     private static final List<String> DEFAULTS =
-            Arrays.asList("news", "movies", "entertainment", "general", "music");
+            Arrays.asList("news", "movies", "series", "entertainment", "general", "music");
+    /** Rows pinned below every other row, whatever the catalog supplies. */
+    private static final List<String> LAST = Collections.singletonList("religious");
     private RowOrder() {}
+
+    private static int rank(String row) {
+        int index = DEFAULTS.indexOf(row);
+        if (index >= 0) return index;
+        return LAST.contains(row) ? DEFAULTS.size() + 1 : DEFAULTS.size();
+    }
 
     public static List<String> arrange(List<String> available, List<String> saved) {
         List<String> base = new ArrayList<>(available);
         base.remove(PersonalizedSections.FAVORITES);
         Collections.sort(base, (a, b) -> {
-            int ai = DEFAULTS.indexOf(a), bi = DEFAULTS.indexOf(b);
-            if (ai < 0) ai = DEFAULTS.size();
-            if (bi < 0) bi = DEFAULTS.size();
-            int comparison = Integer.compare(ai, bi);
+            int comparison = Integer.compare(rank(a), rank(b));
             return comparison != 0 ? comparison : a.compareTo(b);
         });
         List<String> result = new ArrayList<>();

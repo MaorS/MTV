@@ -1,6 +1,7 @@
 package com.mtv.tv.data;
 
 import com.mtv.tv.domain.Channel;
+import com.mtv.tv.domain.IsraelChannelCategories;
 import com.mtv.tv.domain.IsraelChannelNames;
 import com.mtv.tv.domain.Stream;
 import com.google.gson.stream.JsonReader;
@@ -50,7 +51,8 @@ public final class CatalogParser {
             if (id != null && name != null && country.equalsIgnoreCase(region)
                     && !adult && closed == null) {
                 result.put(id, new Channel(id,
-                        IsraelChannelNames.display(country, id, name, alternatives), categories, name));
+                        IsraelChannelNames.display(country, id, name, alternatives),
+                        IsraelChannelCategories.categories(country, id, categories), name));
             }
         }
         json.endArray();

@@ -121,8 +121,9 @@ public final class MainActivity extends AppCompatActivity {
         request = executor.submit(() -> {
             try {
                 List<Channel> channels = new IptvCatalogRepository().load(country);
-                Map<String, List<Channel>> sections = NewsCuration.apply(country, channels,
-                        CatalogSections.group(channels));
+                Map<String, List<Channel>> sections = CatalogSections.collapseSingleChannelRows(
+                        CatalogSections.deduplicate(NewsCuration.apply(country, channels,
+                                CatalogSections.group(channels))));
                 runOnUiThread(() -> {
                     if (generation == requestGeneration && !isFinishing()) showCatalog(country, sections);
                 });
