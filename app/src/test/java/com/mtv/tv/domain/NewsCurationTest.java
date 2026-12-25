@@ -46,7 +46,7 @@ public class NewsCurationTest {
                 CatalogSections.group(channels));
         assertEquals(Collections.singletonList("Kan11.il"), ids(result.get("news")));
         assertEquals(Arrays.asList("קשת 12", "ערוץ 13", "עכשיו 14",
-                "איי 24 ניוז עברית", "ערוץ 16"), NewsCuration.missing(result.get("news")));
+                "עברית - I24 News", "ערוץ 16"), NewsCuration.missing(result.get("news")));
         Map<String, List<Channel>> normal = CatalogSections.group(channels);
         assertSame(normal, NewsCuration.apply("US", channels, normal));
     }

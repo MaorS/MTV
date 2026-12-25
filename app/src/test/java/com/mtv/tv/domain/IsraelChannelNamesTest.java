@@ -37,4 +37,29 @@ public class IsraelChannelNamesTest {
         assertEquals(Arrays.asList(b, a), ChannelOrder.arrange(rows.get("news"),
                 Collections.singletonList("b")));
     }
+
+    @Test public void hebrewBrandsMoveToTheEndInLatinScript() {
+        assertEquals("\u05e2\u05d1\u05e8\u05d9\u05ea - I24 News", IsraelChannelNames.display("IL",
+                "i24NEWSHebrew.il", "i24NEWS Hebrew", Collections.emptyList()));
+        assertEquals("\u05e2\u05e8\u05d1\u05d9\u05ea - I24 News", IsraelChannelNames.display("IL",
+                "i24NEWSArabic.il", "i24NEWS Arabic", Collections.emptyList()));
+        assertEquals("\u05e1\u05e8\u05d8\u05d9 \u05e4\u05e2\u05d5\u05dc\u05d4 - FreeTV",
+                IsraelChannelNames.display("IL", "FreeTVMoviesAction.il", "FreeTV Movies Action",
+                        Collections.emptyList()));
+        assertEquals("\u05de\u05d5\u05d6\u05d9\u05e7\u05d4 - FreeTV", IsraelChannelNames.display("IL",
+                "FreeTVMusic.il", "FreeTV Music", Collections.emptyList()));
+    }
+
+    @Test public void catalogAlternativesAreRebrandedToo() {
+        assertEquals("\u05e6\u05e8\u05e4\u05ea\u05d9\u05ea - I24 News", IsraelChannelNames.display("IL",
+                "unmapped", "i24NEWS French",
+                Collections.singletonList("\u05d0\u05d9\u05d9 24 \u05e0\u05d9\u05d5\u05d6 \u05e6\u05e8\u05e4\u05ea\u05d9\u05ea")));
+    }
+
+    @Test public void unbrandedNamesAreLeftAlone() {
+        assertEquals("\u05db\u05d0\u05df 11", IsraelChannelNames.display("IL", "Kan11.il", "Kan 11",
+                Collections.emptyList()));
+        assertEquals("i24NEWS Hebrew", IsraelChannelNames.display("US", "i24NEWSHebrew.il",
+                "i24NEWS Hebrew", Collections.emptyList()));
+    }
 }

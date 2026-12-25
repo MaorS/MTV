@@ -40,7 +40,7 @@ public final class NewsCuration {
     public static List<String> missing(List<Channel> news) {
         List<String> result = new ArrayList<>();
         for (int i = 0; i < IDS.size(); i++) {
-            if (!contains(news, IDS.get(i))) result.add(NAMES.get(i));
+            if (!contains(news, IDS.get(i))) result.add(IsraelChannelNames.rebrand(NAMES.get(i)));
         }
         return result;
     }

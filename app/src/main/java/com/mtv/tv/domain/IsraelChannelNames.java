@@ -84,16 +84,41 @@ public final class IsraelChannelNames {
         NAMES.put("i24NEWSHebrew.il", "איי 24 ניוז עברית");
     }
 
+    private static final String I24_PREFIX = "\u05d0\u05d9\u05d9 24 \u05e0\u05d9\u05d5\u05d6";
+    private static final String I24_BRAND = "I24 News";
+    private static final String FREE_TV_PREFIX = "\u05e4\u05e8\u05d9 \u05d8\u05d9 \u05d5\u05d9";
+    private static final String FREE_TV_BRAND = "FreeTV";
+
     private IsraelChannelNames() {}
 
     public static String display(String country, String id, String original, List<String> alternatives) {
         if (!"IL".equalsIgnoreCase(country)) return original;
         String mapped = NAMES.get(id);
-        if (mapped != null) return mapped;
+        if (mapped != null) return rebrand(mapped);
         for (String alternative : alternatives) {
             if (alternative != null && alternative.codePoints().anyMatch(
-                    code -> code >= 0x05d0 && code <= 0x05ea)) return alternative;
+                    code -> code >= 0x05d0 && code <= 0x05ea)) return rebrand(alternative);
         }
-        return original;
+        return rebrand(original);
+    }
+
+    /**
+     * Moves a leading Hebrew brand to the end in Latin script, so that the part that
+     * distinguishes one channel of a family from another is read first. For example
+     * "<Hebrew i24 prefix> \u05e2\u05d1\u05e8\u05d9\u05ea" becomes "\u05e2\u05d1\u05e8\u05d9\u05ea - I24 News".
+     */
+    static String rebrand(String name) {
+        if (name == null) return null;
+        String rebranded = rebrand(name, I24_PREFIX, I24_BRAND);
+        if (rebranded != null) return rebranded;
+        rebranded = rebrand(name, FREE_TV_PREFIX, FREE_TV_BRAND);
+        return rebranded != null ? rebranded : name;
+    }
+
+    private static String rebrand(String name, String prefix, String brand) {
+        String trimmed = name.trim();
+        if (!trimmed.startsWith(prefix)) return null;
+        String rest = trimmed.substring(prefix.length()).trim();
+        return rest.isEmpty() ? brand : rest + " - " + brand;
     }
 }
